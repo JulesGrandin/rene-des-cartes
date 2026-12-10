@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>René des Cartes — géocodeur</title>
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="charte.css">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.css" crossorigin="">
+  <script src="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.js" crossorigin=""></script>
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="site-header-inner">
+      <a href="index.html" class="site-logo-link" aria-label="Recharger la page">
+        <img src="assets/logo-rene-des-cartes.png" alt="René des Cartes" height="46" width="38">
+      </a>
+      <p class="site-header-line">
+        <span class="site-header-name">René des Cartes</span>
+        <span class="site-header-tagline">geocodo ergo sum</span>
+      </p>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="section-card" id="input-section">
+      <div class="mode-tabs" role="tablist" aria-label="Territoire">
+        <button type="button" id="tab-fr" role="tab" aria-selected="true" aria-controls="cities-input">France</button>
+        <button type="button" id="tab-world" role="tab" aria-selected="false" aria-controls="cities-input">Monde</button>
+      </div>
+      <p class="intro" id="intro"></p>
+      <textarea id="cities-input" rows="8" spellcheck="false" aria-labelledby="intro"></textarea>
+      <button type="button" id="geocode-btn" class="btn btn-primary">Géocoder</button>
+      <div id="progress-wrap" class="progress-wrap hidden">
+        <p id="progress-text" class="progress-text">Géocodage…</p>
+        <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+      <div id="input-error" class="message message-error hidden" role="alert"></div>
+    </section>
+
+    <div id="results-anchor" class="results-anchor" aria-hidden="true"></div>
+
+    <div class="results-row" id="results-row">
+      <section class="map-section map-col" aria-label="Carte des villes validées">
+        <div id="map"></div>
+      </section>
+      <div class="results-panel">
+        <div class="results-head">
+          <h2>Résultats</h2>
+          <p id="results-summary" class="results-summary" aria-live="polite"></p>
+        </div>
+        <div id="results-table-wrap" class="results-table-wrap">
+          <table class="results-table">
+            <thead>
+              <tr>
+                <th class="col-remove" aria-hidden="true"></th>
+                <th>Saisie</th>
+                <th>Statut</th>
+                <th>Ville</th>
+              </tr>
+            </thead>
+            <tbody id="results-body"></tbody>
+          </table>
+        </div>
+        <div class="export-actions">
+          <button type="button" id="copy-btn" class="btn btn-dark" disabled>Copier pour Flourish</button>
+          <button type="button" id="download-csv-btn" class="btn btn-dark" disabled>Télécharger le CSV</button>
+        </div>
+        <p class="copy-hint">Les lignes « à choisir » et « introuvable » ne partent pas dans l’export. Le CSV s’ouvre dans Excel.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>France : <a href="https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/geocodage/" target="_blank" rel="noopener">API Géoplateforme</a>.
+      Monde : <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>.
+      Fond de carte : OpenFreeMap, OpenStreetMap.</p>
+  </footer>
+
+  <div id="delete-confirm" class="delete-confirm hidden" role="dialog" aria-modal="true" aria-labelledby="delete-confirm-text">
+    <div class="delete-confirm-box">
+      <p id="delete-confirm-text"></p>
+      <div class="delete-confirm-actions">
+        <button type="button" id="delete-cancel-btn" class="btn btn-secondary">Annuler</button>
+        <button type="button" id="delete-ok-btn" class="btn btn-primary">Supprimer</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
